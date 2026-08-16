@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="storm" cx="0.3" cy="0" r="0.9">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#080C14"/>
+  <rect width="1200" height="630" fill="url(#storm)"/>
+  <rect x="26" y="26" width="1148" height="578" rx="18" fill="none" stroke="#1E2740" stroke-width="2"/>
+
+  <line x1="120" y1="466" x2="1080" y2="466" stroke="#1E2740" stroke-width="3"/>
+  <g>
+    <circle cx="200" cy="466" r="15" fill="#080C14" stroke="#FBBF24" stroke-width="4"/>
+    <text x="200" y="522" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#FBBF24">1 год</text>
+    <circle cx="376" cy="466" r="15" fill="#080C14" stroke="#FBBF24" stroke-width="4"/>
+    <text x="376" y="522" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#FBBF24">3 года</text>
+    <circle cx="552" cy="466" r="15" fill="#080C14" stroke="#34D399" stroke-width="4"/>
+    <text x="552" y="522" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#34D399">5 лет</text>
+    <circle cx="728" cy="466" r="15" fill="#080C14" stroke="#FBBF24" stroke-width="4"/>
+    <text x="728" y="522" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#FBBF24">7 лет</text>
+    <circle cx="904" cy="466" r="15" fill="#080C14" stroke="#FBBF24" stroke-width="4"/>
+    <text x="904" y="522" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#FBBF24">14 лет</text>
+  </g>
+
+  <text x="600" y="230" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="62" font-weight="bold" fill="#E8EAF6">Кризис в отношениях</text>
+  <text x="600" y="308" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="62" font-weight="bold" fill="#6366F1">по годам</text>
+  <text x="600" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="27" fill="#9499C4">Калькулятор точек напряжения для вашей пары</text>
+
+  <text x="600" y="578" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="23" fill="#6366F1" letter-spacing="2">TEST-PARY.ONLINE</text>
+</svg>

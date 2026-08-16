@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* ==========================================================================
+   Storm Warning — «Кризисный калькулятор пары»
+   ========================================================================== */
+
+:root {
+  --bg-primary: #080c14;
+  --bg-card: #0f1520;
+  --accent: #6366f1;
+  --accent-lightning: #fbbf24;
+  --accent-calm: #34d399;
+  --accent-contrast: #0b0f18;
+  --accent-safe: #34d399;
+  --text-primary: #e8eaf6;
+  --text-secondary: #9499c4;
+  --border: #1e2740;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-opensans), system-ui, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 45% at 30% 0%, rgba(99, 102, 241, 0.18), transparent 68%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(251, 191, 36, 0.07), transparent 70%),
+    var(--bg-primary);
+  background-attachment: fixed;
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent-lightning);
+}
+
+.hero-mark {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.section-title {
+  font-weight: 800;
+}
+
+.pair-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .pair-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Сводка пары --- */
+
+.pair-head {
+  text-align: center;
+  padding: 34px 24px 30px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.pair-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.pair-head .together {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   ТАЙМЛАЙН: годы отношений со штормами и штилем
+   ========================================================================== */
+
+.timeline {
+  position: relative;
+  margin-top: 34px;
+  padding-left: 4px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--border), var(--accent), var(--border));
+}
+
+.tl-item {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 0 0 22px 0;
+}
+
+.tl-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
+
+.tl-item[data-kind="storm"] .tl-dot {
+  border-color: var(--accent-lightning);
+  color: var(--accent-lightning);
+  box-shadow: 0 0 22px -4px rgba(251, 191, 36, 0.7);
+}
+
+.tl-item[data-kind="now"] .tl-dot {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 26px -4px rgba(99, 102, 241, 0.85);
+}
+
+.tl-item[data-kind="calm"] .tl-dot {
+  border-color: var(--accent-calm);
+  color: var(--accent-calm);
+}
+
+.tl-body {
+  flex: 1;
+  padding-bottom: 4px;
+}
+
+.tl-year {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 4px 0 4px;
+}
+
+.tl-item[data-kind="storm"] .tl-year {
+  color: var(--accent-lightning);
+}
+
+.tl-item[data-kind="now"] .tl-year {
+  color: var(--accent);
+}
+
+.tl-item[data-kind="calm"] .tl-year {
+  color: var(--accent-calm);
+}
+
+.tl-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   МЕХАНИКА ЦЕНЫ: вехи таймлайна
+   ========================================================================== */
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.milestone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.milestone:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.milestone[data-featured="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3), 0 24px 60px -30px rgba(99, 102, 241, 0.75);
+}
+
+.milestone-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Мини-таймлайн внутри карточки: сколько лет открывает тариф */
+.milestone-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.milestone-track i {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.milestone-track i[data-on="true"] {
+  background: linear-gradient(90deg, var(--accent), var(--accent-lightning));
+}
+
+.milestone h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+
+.milestone-tagline {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+  min-height: 38px;
+}
+
+.milestone-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.milestone-price .now {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.milestone-price .was {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.milestone-price .off {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-lightning);
+}
+
+.milestone-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.milestone-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-bottom: 9px;
+}
+
+.milestone-features svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.milestone-cta {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 20px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.milestone[data-featured="true"] .milestone-cta,
+.milestone:hover .milestone-cta {
+  background: var(--accent);
+  color: #fff;
+}
